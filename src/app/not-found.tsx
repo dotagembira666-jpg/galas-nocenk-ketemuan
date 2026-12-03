@@ -1,0 +1,1 @@
+import Link from "next/link";export default function NotFound(){return <main className="paper" style={{minHeight:"70vh",display:"grid",placeItems:"center"}}><div><h1 className="sectionTitle">Halaman tidak ditemukan</h1><Link className="button" href="/">Kembali ke beranda</Link></div></main>}

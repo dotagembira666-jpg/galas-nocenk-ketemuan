@@ -1,0 +1,2 @@
+import Nav from "@/components/Nav";import UploadForm from "@/app/UploadForm";
+export default function Upload(){return <><header><Nav/></header><div className="pageHero"><div className="wrap"><div className="kicker">SHARE YOUR MEMORY</div><h1>Kirim Foto Kenangan</h1><p className="heroDesc">Punya foto kelas, kegiatan, acara, atau momen random zaman SMA? Bagikan untuk melengkapi album digital GALAS NOCENG.</p></div></div><section className="paper"><div className="wrap" style={{maxWidth:760}}><UploadForm/></div></section></>}
