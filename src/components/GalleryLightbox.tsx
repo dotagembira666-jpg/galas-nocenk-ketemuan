@@ -72,7 +72,10 @@ export default function GalleryLightbox({
             type="button"
             className="photo photoButton"
             key={photo.id}
-            onClick={() => setActiveIndex(index)}
+            onClick={() => {
+  console.log("FOTO DIKLIK:", photo.title);
+  setActiveIndex(index);
+}}
             aria-label={`Perbesar foto ${photo.title}`}
           >
             <img src={photo.src} alt={photo.alt} />
