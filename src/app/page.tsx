@@ -3,6 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import ReservationForm from "@/components/ReservationForm";
 import Countdown from "@/components/Countdown";
+import AlumniMessageWall from "@/components/AlumniMessageWall";
 
 const photos = [
   ["angkatan-2000.jpg", "Foto Angkatan", "Potret kebersamaan angkatan 2000"],
@@ -98,6 +99,7 @@ export default function Home() {
         </div>
       </section>
     </main>
+    <AlumniMessageWall />
     <footer className="footer"><div className="wrap footerInner"><div><b>GALAS NOCENK</b> · SMU 13 Jakarta Utara · Angkatan 2000</div><span className="goldText">Sejak Lama Kita Sudah Berteman.</span><div><Link href="/upload">Kirim Foto</Link> · <Link href="/admin">Admin</Link></div></div></footer>
   </>;
 }

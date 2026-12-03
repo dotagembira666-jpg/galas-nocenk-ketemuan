@@ -166,3 +166,15 @@ Before making the site public on Vercel, in the Supabase project used by this si
 The files in `public/images/` are static website artwork/archive assets and remain public by design. Only alumni uploads in the `reunion-gallery` bucket are protected by this Private Storage setup.
 
 Security note: `.env.local`, `.next`, and `node_modules` are deliberately excluded from the distribution ZIP. Keep your local `.env.local` file and configure the same public Supabase URL/key and committee WhatsApp value as Vercel environment variables. Never place a Supabase service-role key in a `NEXT_PUBLIC_` variable or browser code.
+
+## Alumni Message Wall (V8 update)
+
+To activate the moving alumni message cards on the homepage:
+
+1. Open the Supabase project SQL Editor.
+2. Run `supabase/message-wall-migration.sql` once.
+3. Deploy the updated V8 source to Vercel.
+4. Open `/admin`, sign in, and find a reservation that includes a message.
+5. Tick **Tampilkan di Message Wall** to publish that name and message. Untick it to hide the card again.
+
+Only the approved name and message are exposed through the `reunion_message_wall` view. WhatsApp numbers, class/group, attendance and reservation details are not exposed to public visitors. Existing reservations default to hidden.

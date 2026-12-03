@@ -103,3 +103,12 @@ drop policy if exists "Admins can update reunion reservations" on public.reunion
 create policy "Admins can update reunion reservations" on public.reunion_reservations
   for update to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
   with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+
+-- Alumni Message Wall: approved messages are exposed through a safe view only.
+alter table public.reunion_reservations add column if not exists message_public boolean not null default false;
+create or replace view public.reunion_message_wall with (security_barrier = true) as
+select id, full_name, note as message, created_at
+from public.reunion_reservations
+where message_public = true and note is not null and length(trim(note)) > 0;
+grant select on public.reunion_message_wall to anon, authenticated;
