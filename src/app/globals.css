@@ -381,13 +381,17 @@ button,a,input,textarea,select{touch-action:manipulation}
 .messageWallViewport{width:100%;overflow:hidden;position:relative}
 .messageWallTrack{display:flex;align-items:stretch;gap:16px;width:max-content;padding:4px 0 15px;animation:messageWallMove 58s linear infinite}
 .messageWallViewport:hover .messageWallTrack{animation-play-state:paused}
-.messageWallCard{box-sizing:border-box;display:flex;align-items:flex-start;gap:13px;width:330px;min-height:116px;padding:17px 19px;background:#fffaf2;border:1px solid #e2cfb6;border-radius:13px;box-shadow:5px 6px 0 #35101914}
+.messageWallCard{box-sizing:border-box;display:flex;align-items:flex-start;gap:13px;width:330px;min-height:190px;padding:17px 19px;background:#fffaf2;border:1px solid #e2cfb6;border-radius:13px;box-shadow:5px 6px 0 #35101914}
 .messageWallIcon{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f1dfb8;color:#6a2632}
 .messageWallCopy{min-width:0}
 .messageWallCopy strong{display:block;color:#4a2028;font-size:13px;letter-spacing:.02em;margin:0 0 7px}
-.messageWallCopy p{margin:0;color:#6d5a50;font-size:13px;line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.messageWallCopy p{margin:0;color:#6d5a50;font-size:13px;line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 @keyframes messageWallMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .messagePublishToggle{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11px;color:#765b43;white-space:nowrap}
 .messagePublishToggle input{accent-color:#8b3b45}
 @media(prefers-reduced-motion:reduce){.messageWallTrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.messageWallCard{width:min(330px,90vw)}}
-@media(max-width:600px){.messageWall{padding:42px 0}.messageWallCard{width:285px;min-height:108px;padding:14px}.messageWallTrack{animation-duration:48s}}
+@media(max-width:600px){.messageWall{padding:42px 0}.messageWallCard{width:285px;min-height:180px;padding:14px}.messageWallTrack{animation-duration:48s}}
+
+/* Clickable Google Maps venue link */
+.venueLink { color: inherit; text-decoration: underline; text-decoration-color: #b18a55; text-underline-offset: 4px; cursor: pointer; }
+.venueLink:hover { color: #b18a55; }

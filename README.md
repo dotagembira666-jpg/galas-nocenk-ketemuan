@@ -6,7 +6,7 @@ Custom Next.js + Supabase starter for SMU 13 Jakarta Utara, Angkatan 2000.
 - Committee WhatsApp: `6281296399870` (already set as the default).
 - Domain: not selected yet. Deploy first to the temporary Vercel domain; connect the final domain later.
 - Admins: the main organizer and multiple committee members can have admin access.
-- Reunion date and venue: already decided privately, but intentionally not displayed publicly yet.
+- Reunion date: Saturday, 23 January 2027. Venue: Walking Drums Ancol.
 
 ## Features in this starter
 - Mahogany / burgundy / gold visual identity.
@@ -65,8 +65,8 @@ Since the final domain is not selected:
 4. When the committee chooses a domain, add it in Vercel → Project → Settings → Domains.
 5. Add the final domain to Supabase Authentication → URL Configuration → Site URL and Redirect URLs, then redeploy if needed.
 
-## 6. Event date privacy
-The actual date and venue are not stored in public website configuration. The public site uses generic “informasi acara akan dibagikan panitia” wording. Only replace this with date/location details after the committee approves publication.
+## 6. Event information
+The public event information is set to Saturday, 23 January 2027 at Walking Drums Ancol. The venue label is maintained in `src/lib/config.ts`.
 
 ## 7. Admin moderation
 - Visit `/admin`.
@@ -94,7 +94,7 @@ The actual date and venue are not stored in public website configuration. The pu
 ## Homepage visual refresh (December 2026)
 - Updated homepage to the mahogany / cream / gold vintage yearbook direction.
 - Added quick links, memory gallery categories, and Digital Yearbook section.
-- Set event date to Saturday, 23 January 2027; venue remains TBA.
+- Set event date to Saturday, 23 January 2027; venue: Walking Drums Ancol.
 - Hero class photo is displayed in a fixed 3:2 frame using `object-fit: contain` to prevent distortion.
 
 ## Mobile responsiveness update
@@ -178,3 +178,28 @@ To activate the moving alumni message cards on the homepage:
 5. Tick **Tampilkan di Message Wall** to publish that name and message. Untick it to hide the card again.
 
 Only the approved name and message are exposed through the `reunion_message_wall` view. WhatsApp numbers, class/group, attendance and reservation details are not exposed to public visitors. Existing reservations default to hidden.
+
+
+## V9 — Homepage routing, venue and gallery lightbox
+- Restored the actual reunion homepage at `/`; the gallery page is separate at `/gallery`.
+- Set the public event venue to Walking Drums Ancol on the homepage and in `src/lib/config.ts`.
+- The `/gallery` page now uses the same client-side lightbox for both archive photos and approved alumni uploads.
+- Lightbox opens above the full page using a document-level portal, supports close, previous/next, Escape and arrow keys, and locks background scrolling while open.
+- Kept the existing `public/images/` assets and the private Supabase Storage signed-URL flow for alumni uploads.
+
+
+## V9.1 Message Wall readability update
+- Alumni Message Wall cards now show up to 6 lines of message text (previously 3).
+- Card minimum height increased on desktop and mobile to reduce cramped/cut-off appearance.
+- No database, reservation, admin, gallery, or image assets changed in this update.
+
+
+## Update V9.2 — Google Maps & ukuran kaos
+
+- Nama lokasi Walking Drums Ancol pada halaman utama dan bagian acara dapat diklik untuk membuka Google Maps.
+- Form reservasi memiliki pilihan ukuran kaos: S, M, L, XL, 2XL, 3XL, 4XL.
+- Jumlah peserta tetap tersedia.
+- Ukuran kaos ikut disimpan ke kolom `shirt_size` dan ditampilkan pada tabel admin.
+
+### Penting: update database Supabase
+Sebelum mencoba submit reservasi dengan versi ini, buka Supabase → SQL Editor, lalu jalankan isi file `supabase/shirt-size-migration.sql`. Ini menambahkan kolom ukuran kaos pada database yang sudah ada.

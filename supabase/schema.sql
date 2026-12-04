@@ -80,6 +80,7 @@ create table if not exists public.reunion_reservations (
   class_group text check (class_group is null or char_length(class_group) <= 60),
   whatsapp text not null check (char_length(whatsapp) between 6 and 24),
   attendee_count integer not null default 1 check (attendee_count between 1 and 10),
+  shirt_size text check (shirt_size is null or shirt_size in ('S','M','L','XL','2XL','3XL','4XL')),
   attendance_status text not null default 'Insya Allah hadir'
     check (attendance_status in ('Insya Allah hadir','Masih tentatif','Belum bisa memastikan')),
   note text check (note is null or char_length(note) <= 500),
@@ -104,6 +105,15 @@ create policy "Admins can update reunion reservations" on public.reunion_reserva
   for update to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
   with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
+
+-- Shirt size for reunion T-shirts (safe to run on an existing database).
+alter table public.reunion_reservations
+  add column if not exists shirt_size text;
+alter table public.reunion_reservations
+  drop constraint if exists reunion_reservations_shirt_size_check;
+alter table public.reunion_reservations
+  add constraint reunion_reservations_shirt_size_check
+  check (shirt_size is null or shirt_size in ('S','M','L','XL','2XL','3XL','4XL'));
 
 -- Alumni Message Wall: approved messages are exposed through a safe view only.
 alter table public.reunion_reservations add column if not exists message_public boolean not null default false;
